@@ -27,6 +27,13 @@
     </div>
   {% endif %}
   {% if craft.app.request.getSegment(1) is not empty %}
+    {# Heading above the themes (inner pages). Uses the block's Heading field, or "Sectors & Themes". #}
+    {% set themesHeading = heading|striptags|trim ?: 'Sectors & Themes' %}
+    <div class="container">
+      <div class="igc-intro text-highlighted text-center">
+        <h2>{{ themesHeading }}</h2>
+      </div>
+    </div>
     {% include _self ~ "/themes" %}
   {% endif %}
 </section>

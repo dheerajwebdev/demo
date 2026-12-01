@@ -2,13 +2,14 @@
   Video Header
   Content Block field: entry.videoHeader
     - headerContent (CKEditor) : heading ("Heading" style) + intro paragraph(s)
-    - video         (Asset)    : uploaded video; falls back to web/static/video/BP_Captial_Final.mp4
+    - video         (Asset)    : uploaded video; locally falls back to web/uploads/BP_Captial_Final.mp4 (dev mode only)
     - posterImage   (Asset)    : poster / static fallback; falls back to web/static/img/video-poster.jpg
 
   Behaviour:
-    - Desktop/tablet on a decent connection: autoplays muted, loops, plays inline.
-    - Phones (< 768px), Save-Data, 2G/3G, or prefers-reduced-motion: shows the static poster only
-      (the video file is never requested).
+    - Desktop/tablet on a decent connection: autoplays muted, loops, plays inline,
+      with play/pause and sound on/off buttons (bottom-left).
+    - Phones (< 768px), Save-Data, 2G/3G, or prefers-reduced-motion: poster with a play button;
+      the video is only downloaded once the visitor presses play.
     - No JS: static poster.
 #}
 
@@ -19,7 +20,11 @@
   {% set hasContent = headerContent and (headerContent|striptags|trim|length > 0) %}
 
   {% set video = videoHeader.video.one() ?? null %}
-  {% set videoSrc = video ? video.url : url('static/video/BP_Captial_Final.mp4') %}
+  {# Video: the asset from the Video field (staging / production).
+     Locally, if the field is empty, use web/uploads/BP_Captial_Final.mp4 (git-ignored, so not deployed).
+     If neither exists, the poster is shown on its own. #}
+  {% set localVideo = 'uploads/BP_Captial_Final.mp4' %}
+  {% set videoSrc = video.url ?? (craft.app.config.general.devMode ? url(localVideo) : null) %}
 
   {% set poster = videoHeader.posterImage.one() ?? null %}
   {% set posterUrl = poster
@@ -52,39 +57,99 @@
             class="video-header__frame"
             x-data="{
               useVideo: false,
+              paused: true,
+              muted: true,
               playing: false,
               init() {
+                if (!this.$refs.source) return; {# no video: poster only #}
                 const conn = navigator.connection || {};
                 const slow = conn.saveData || /(^|slow-)2g|3g/.test(conn.effectiveType || '');
                 const small = window.matchMedia('(max-width: 767px)').matches;
                 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                if (slow || small || reduced) return;
+                if (slow || small || reduced) return; {# wait for the visitor to press play #}
+                this.start();
+              },
+              start() {
                 this.useVideo = true;
                 this.$nextTick(() => {
                   const v = this.$refs.video;
                   if (!v) return;
-                  v.muted = true; // must be set as a property for autoplay to be allowed
-                  v.play().catch(() => {});
+                  v.muted = this.muted; {# must be set as a property for autoplay to be allowed #}
+                  v.play().catch(() => { this.paused = true; });
                 });
+              },
+              togglePlay() {
+                if (!this.useVideo) { this.start(); return; }
+                const v = this.$refs.video;
+                v.paused ? v.play() : v.pause();
+              },
+              toggleMute() {
+                const v = this.$refs.video;
+                if (!v) return;
+                v.muted = !v.muted;
+                if (!v.muted && v.paused) v.play();
               }
             }"
           >
-            {# Static fallback (phones, slow connections, reduced motion, no JS) and loading state #}
+            {# Poster: shown until the video plays, and on phones / slow connections / reduced motion / no JS #}
             <img src="{{ posterUrl }}" alt="{{ videoLabel }}" width="1280" height="720" fetchpriority="high">
 
-            <template x-if="useVideo">
-              <video
-                x-ref="video"
-                x-bind:class="{ 'is-playing': playing }"
-                x-on:playing="playing = true"
-                src="{{ videoSrc }}"
-                poster="{{ posterUrl }}"
-                muted autoplay loop playsinline
-                preload="auto"
-                disablepictureinpicture
-                aria-label="{{ videoLabel }}"
-              ></video>
-            </template>
+            {% if videoSrc %}
+              <span x-ref="source" hidden></span>
+
+              <template x-if="useVideo">
+                <video
+                  x-ref="video"
+                  x-bind:class="{ 'is-playing': playing }"
+                  x-on:playing="playing = true"
+                  x-on:play="paused = false"
+                  x-on:pause="paused = true"
+                  x-on:volumechange="muted = $event.target.muted"
+                  src="{{ videoSrc }}"
+                  poster="{{ posterUrl }}"
+                  muted autoplay loop playsinline
+                  preload="auto"
+                  disablepictureinpicture
+                  aria-label="{{ videoLabel }}"
+                ></video>
+              </template>
+
+              {# Big play button over the poster when the video hasn't started (phones, slow connections, reduced motion) #}
+              <button
+                type="button"
+                class="video-header__bigplay"
+                x-cloak
+                x-show="!useVideo"
+                x-on:click="start()"
+                aria-label="Play video"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+              </button>
+
+              {# Play/pause and sound on/off #}
+              <div class="video-header__controls" x-cloak x-show="useVideo">
+                <button
+                  type="button"
+                  class="video-header__btn"
+                  x-on:click="togglePlay()"
+                  x-bind:aria-label="paused ? 'Play video' : 'Pause video'"
+                >
+                  <svg x-show="paused" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+                  <svg x-show="!paused" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+                </button>
+                <button
+                  type="button"
+                  class="video-header__btn"
+                  x-on:click="toggleMute()"
+                  x-bind:aria-label="muted ? 'Turn sound on' : 'Turn sound off'"
+                >
+                  {# sound off #}
+                  <svg x-show="muted" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+                  {# sound on #}
+                  <svg x-show="!muted" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+                </button>
+              </div>
+            {% endif %}
           </div>
         </div>
 

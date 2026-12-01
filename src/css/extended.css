@@ -221,6 +221,40 @@ main > .hero-image:first-child .container{
 .video-header__frame video { opacity: 0; transition: opacity .6s ease; }
 .video-header__frame video.is-playing { opacity: 1; }
 
+/* Video controls: play/pause + sound on/off (bottom-left) */
+.video-header__controls {
+  position: absolute; left: 14px; bottom: 14px; z-index: 2;
+  display: flex; gap: 8px;
+}
+@media (min-width: 1024px) { .video-header__controls { left: 18px; bottom: 18px; } }
+.video-header__btn,
+.video-header__bigplay {
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 9999px; cursor: pointer; color: #fff;
+  transition: background-color .2s ease, transform .2s ease, opacity .2s ease;
+}
+.video-header__btn {
+  width: 44px; height: 44px; padding: 0;
+  background: rgb(0 29 63 / .6); border: 1px solid rgb(255 255 255 / .45);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+.video-header__btn svg { width: 20px; height: 20px; }
+.video-header__btn:hover,
+.video-header__btn:focus-visible { background: #2C82E9; border-color: #2C82E9; }
+.video-header__btn:focus-visible,
+.video-header__bigplay:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* Large play button on the poster, bottom-left (phones, slow connections, reduced motion).
+   Kept off-centre so it doesn't cover the logo on the poster. */
+.video-header__bigplay {
+  position: absolute; left: 14px; bottom: 14px; z-index: 2;
+  width: 56px; height: 56px; padding: 0;
+  background: #2C82E9; border: 0; box-shadow: 0 10px 30px -8px rgb(0 0 0 / .5);
+}
+.video-header__bigplay svg { width: 24px; height: 24px; margin-left: 3px; }
+.video-header__bigplay:hover { background: #001D3F; transform: scale(1.06); }
+@media (min-width: 1024px) { .video-header__bigplay { left: 18px; bottom: 18px; width: 64px; height: 64px; } }
+
 .video-stats {
   position: relative; overflow: hidden; color: #fff;
   background:
@@ -293,7 +327,10 @@ main > .hero-image:first-child .container{
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
           mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
 }
-.portfolio-logos__track { display: flex; width: max-content; will-change: transform; }
+/* The track gets the bar's grey so the logos' multiply blend has a backdrop to mix with:
+   the viewport mask and will-change each isolate blending, so without it white logo
+   backgrounds stay white instead of disappearing into the grey. */
+.portfolio-logos__track { display: flex; width: max-content; will-change: transform; background: #eef0f3; }
 .portfolio-logos__list { display: flex; margin: 0; padding: 0; list-style: none; }
 .portfolio-logos__item {
   flex: 0 0 auto; width: 124px; height: 80px; padding: 0 14px;
@@ -306,7 +343,7 @@ main > .hero-image:first-child .container{
 }
 .portfolio-logos__item img {
   max-width: 100%; max-height: 44px; width: auto; height: auto; object-fit: contain;
-  mix-blend-mode: multiply; /* hides white boxes on JPG logos against the grey bar */
+  mix-blend-mode: multiply; /* white backgrounds on JPG logos blend into the grey bar (see track background) */
   transition: transform .25s ease;
 }
 @media (min-width: 1024px) { .portfolio-logos__item img { max-height: 52px; } }

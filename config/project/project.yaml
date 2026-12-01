@@ -1,4 +1,4 @@
-dateModified: 1795776627
+dateModified: 1796111595
 elementSources:
   craft\elements\Entry:
     -
@@ -313,7 +313,7 @@ plugins:
     edition: standard
     enabled: true
     licenseKey: H8YG69322HFMPBQH71TRZULM
-    schemaVersion: 3.4.12
+    schemaVersion: 3.4.14
     settings:
       ajaxTimeout: 10
       alertEmails: null
