@@ -21,7 +21,7 @@ fieldLayouts:
             handle: Introduction
             instructions: null
             label: Introduction
-            oldFieldUid: f7d50232-1776-417e-989f-c93bb87683d1 # Copy
+            oldFieldUid: null
             required: false
             tip: null
             type: craft\fieldlayoutelements\CustomField

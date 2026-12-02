@@ -369,15 +369,21 @@ main > .hero-image:first-child .container{
 @media (min-width: 1024px) { .graph-buttons { gap: 16px 32px; margin-top: 48px; } }
 
 /* Second button: theme blue */
-.graph-buttons .btn-theme {
+.graph-buttons .btn-theme,
+.text-cta .btn-theme {
   background-color: #2C82E9; border-color: #2C82E9; color: #fff;
   transition: background-color .2s ease, border-color .2s ease;
 }
-.graph-buttons .btn-theme svg { fill: #fff; color: #2C82E9; }
+.graph-buttons .btn-theme svg,
+.text-cta .btn-theme svg { fill: #fff; color: #2C82E9; }
 .graph-buttons .btn-theme:hover,
-.graph-buttons .btn-theme:focus-visible { background-color: #001D3F; border-color: #001D3F; }
+.graph-buttons .btn-theme:focus-visible,
+.text-cta .btn-theme:hover,
+.text-cta .btn-theme:focus-visible { background-color: #001D3F; border-color: #001D3F; }
 .graph-buttons .btn-theme:hover svg,
-.graph-buttons .btn-theme:focus-visible svg { fill: #fff; color: #001D3F; }
+.graph-buttons .btn-theme:focus-visible svg,
+.text-cta .btn-theme:hover svg,
+.text-cta .btn-theme:focus-visible svg { fill: #fff; color: #001D3F; }
 
 /* --- Image Grid & Categories block — _blocks/imageGridCategories --- */
 .igc { padding: 50px 0 72px; }
@@ -530,3 +536,15 @@ a.company-card .company-card__intro { pointer-events: auto; }
 .team-group__grid > * { width: calc((100% - 16px) / 2); text-align: center; }
 @media (min-width: 768px)  { .team-group__grid > * { width: calc((100% - 48px) / 3); } }
 @media (min-width: 1024px) { .team-group__grid > * { width: calc((100% - 72px) / 4); } }
+
+
+/* --- Text with CTA block — _blocks/textWithCta --- */
+.text-cta { padding: 0 0 56px; background: #fff; color: #001D3F; text-align: center; }
+@media (min-width: 1024px) { .text-cta { padding: 0 0 88px; } }
+.text-cta__inner {
+  max-width: 48rem; margin: 0 auto;
+  display: flex; flex-direction: column; align-items: center; gap: 20px;
+}
+.text-cta__copy { max-width: 40rem; font-size: 1.125rem; line-height: 1.65; }
+@media (min-width: 1024px) { .text-cta__copy { font-size: 1.25rem; } }
+.text-cta__action { margin-top: 8px; }

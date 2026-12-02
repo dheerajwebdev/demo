@@ -13,6 +13,8 @@ settings:
   newBlockButtonLabel: null
   propagationKeyFormat: null
   propagationMethod: all
+tip: null
 translationKeyFormat: null
 translationMethod: site
 type: benf\neo\Field
+warning: null

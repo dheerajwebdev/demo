@@ -1,0 +1,51 @@
+{#
+  Text with CTA (Neo block: textWithCta)
+  Centered heading, copy and a call-to-action button.
+
+  Fields:
+    - heading   (Plain Text, optional)
+    - copy      (Plain Text, optional) : line breaks are kept
+    - linkField (Hyper, optional)      : button URL + text; respects "open in new window"
+  Styles: src/css/extended.css (.text-cta)
+#}
+{% set heading = (block.heading ?? '')|trim %}
+{% set copy = (block.copy ?? '')|trim %}
+{% set link = block.linkField ?? null %}
+{% set linkUrl = link.url ?? null %}
+{% set linkText = (link.text ?? '')|trim ?: 'Learn more' %}
+
+{% if heading or copy or linkUrl %}
+  <section class="text-cta">
+    <div class="container">
+      {% if heading %}
+        {# Same heading style as "Investment Criteria" (.igc-head): centered title, rule either side #}
+        <div class="igc-head">
+          <span class="igc-head__rule" aria-hidden="true"></span>
+          <h2 class="igc-head__title">{{ heading }}</h2>
+          <span class="igc-head__rule" aria-hidden="true"></span>
+        </div>
+      {% endif %}
+
+      <div class="text-cta__inner">
+
+        {% if copy %}
+          <div class="text-cta__copy">{{ copy|nl2br }}</div>
+        {% endif %}
+
+        {% if linkUrl %}
+          <div class="text-cta__action">
+            {% include "_components/button" with {
+              href: linkUrl,
+              label: linkText,
+              arrow: 'right',
+              color: 'white',
+              adClass: 'btn-theme',
+              newWindow: link.newWindow ?? false
+            } only %}
+          </div>
+        {% endif %}
+
+      </div>
+    </div>
+  </section>
+{% endif %}

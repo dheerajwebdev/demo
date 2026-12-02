@@ -1,4 +1,4 @@
-dateModified: 1796111595
+dateModified: 1796214526
 elementSources:
   craft\elements\Entry:
     -
@@ -202,6 +202,7 @@ meta:
     5e675d35-5cbe-472c-95d9-587691f3dda2: Checklist # Checklist
     6c540daf-4c49-405a-af7f-0005500e6f4c: News # News
     6f1e6e98-d91b-4609-8039-d914efa4f46d: '404' # 404
+    6f94ef1c-1d18-4c29-98de-da7fe1be6961: 'Text with CTA' # Text with CTA
     7c62bd61-4de6-4523-a736-1e917d13699e: Categories # Categories
     8bf19d89-4d45-4b34-90f9-c76906e83907: New # New
     8f1af7ce-a429-453c-b927-4159f41894d4: Label # Label
