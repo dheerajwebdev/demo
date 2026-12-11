@@ -40,7 +40,7 @@
               arrow: 'right',
               color: 'white',
               adClass: 'btn-theme',
-              newWindow: link.newWindow ?? false
+              newWindow: (link.target ?? null) == '_blank'
             } only %}
           </div>
         {% endif %}

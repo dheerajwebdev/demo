@@ -1,13 +1,13 @@
 {
   "src/main.css": {
-    "file": "assets/main-76780e36.css",
+    "file": "assets/main-de4e8911.css",
     "src": "src/main.css"
   },
   "src/main.js": {
     "css": [
-      "assets/main-76780e36.css"
+      "assets/main-de4e8911.css"
     ],
-    "file": "assets/app-69d40d49.js",
+    "file": "assets/app-c187ceb1.js",
     "isEntry": true,
     "src": "src/main.js"
   }

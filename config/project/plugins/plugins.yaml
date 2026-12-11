@@ -1,0 +1,238 @@
+ckeditor:
+  edition: standard
+  enabled: true
+  schemaVersion: 5.6.0.0
+cookies:
+  edition: standard
+  enabled: false
+  schemaVersion: 1.0.0
+dashboard-begone:
+  edition: standard
+  enabled: true
+  schemaVersion: 1.0.0
+formie:
+  edition: standard
+  enabled: true
+  licenseKey: H8YG69322HFMPBQH71TRZULM
+  schemaVersion: 4.0.121
+  settings:
+    ajaxTimeout: 10
+    alertEmails: null
+    alertEmailsUserGroup: null
+    allowHiddenFieldTemplates: true
+    allowHtmlFieldTemplateIncludes: true
+    allowHtmlFieldTwig: true
+    allowLegacySignatureImageUrls: true
+    allowMultiSelectDropdowns: true
+    allowPhoneCountrySelector: true
+    allowPublicVolumes: true
+    allowedSubmitMethods: both
+    anonymousFormBootstrapRateLimit: 30
+    anonymousFormRateWindowSeconds: 60
+    anonymousFormRefreshRateLimit: 120
+    compatibilityMode: true
+    completionQueryAllowlist:
+      - utm_source
+      - utm_medium
+      - utm_campaign
+      - utm_term
+      - utm_content
+    defaultCpSubmissionFieldConditions: follow
+    defaultEmailTemplate: ''
+    defaultErrorMessagePosition: verbb\formie\positions\BelowInput
+    defaultExportFolder: '@storage/formie-export'
+    defaultFormStencil: ''
+    defaultFormTemplate: ''
+    defaultInstructionsPosition: verbb\formie\positions\AboveInput
+    defaultLabelPosition: verbb\formie\positions\AboveInput
+    defaultPage: forms
+    deliveryEvidenceRetentionDays: 30
+    emptyValuePlaceholder: 'No response.'
+    enableBackSubmission: true
+    enableCsrfValidationForGuests: true
+    enableLargeFieldStorage: false
+    enableMultiPageForms: true
+    enableUnloadWarning: true
+    encryptionKey: null
+    errorAriaLive: polite
+    fieldDefaults:
+      __assoc__:
+        -
+          - verbb\formie\fields\Date
+          -
+            __assoc__:
+              -
+                - displayType
+                - calendar
+              -
+                - defaultOption
+                - ''
+    filterIntegrationMapping: true
+    includeDraftElementUsage: false
+    includeFlatpickrCss: true
+    includeRevisionElementUsage: false
+    integrationAlertEmails: null
+    integrationAlertEmailsUserGroup: null
+    integrationApiErrorHandling:
+      -
+        __assoc__:
+          -
+            - severity
+            - rejected
+          -
+            - action
+            - logWarning
+      -
+        __assoc__:
+          -
+            - severity
+            - rate_limited
+          -
+            - action
+            - failQueue
+      -
+        __assoc__:
+          -
+            - severity
+            - failure
+          -
+            - action
+            - failQueue
+    legacyThemeClasses: false
+    logSubmissionValues: true
+    maxEmailAttachmentSizeMb: 15
+    maxIncompleteSubmissionAge: 30
+    maxSentNotificationsAge: 30
+    maxStagedUploadBytes: 67108864
+    maxStagedUploadFiles: 50
+    outputConsoleMessages: true
+    paymentWebhookProxyUrl: null
+    pdfPaperOrientation: portrait
+    pdfPaperSize: letter
+    plainTextHtmlSanitizationMode: preserve
+    pluginName: Formie
+    queuePriority: null
+    redirectUri: null
+    reportAsyncExportRowThreshold: 1000
+    reportExportSingleUseDownload: true
+    reportInteractiveExportExpiryHours: 72
+    reportScheduledExportExpiryHours: 48
+    reportTablePageSize: 100
+    requireHtmlPurification: false
+    saveResumeTokenTtlDays: 14
+    sendEmailAlerts: false
+    sendIntegrationAlerts: false
+    sentNotifications: true
+    setOnlyCurrentPagePayload: false
+    staticCacheRefreshOnLoad: false
+    submissionSidebarFormOrder: dateCreatedDesc
+    submissionStateRetentionDays: 30
+    submissionsBehaviour: all
+    useCssLayers: false
+    useQueueForIntegrations: true
+    useQueueForNotifications: false
+    validateCustomTemplates: true
+navigation:
+  edition: standard
+  enabled: true
+  licenseKey: RZ039AH4JOXIU0A6P43520VR
+  schemaVersion: 4.0.10
+neo:
+  edition: standard
+  enabled: true
+  licenseKey: Q8V9P0SOYENT2Y90BBNWBBHG
+  schemaVersion: 5.1.0.1
+retour:
+  edition: standard
+  enabled: true
+  licenseKey: KGXLU5M5XSLNOCK3D6TX914R
+  schemaVersion: 3.0.12
+seomatic:
+  edition: standard
+  enabled: true
+  licenseKey: H4BF0U080I2Z4LV93GRLW107
+  schemaVersion: 3.0.13
+  settings:
+    addHrefLang: true
+    addPaginatedHreflang: true
+    addXDefaultHrefLang: true
+    alwaysIncludeCanonicalUrls: false
+    cpTitlePrefix: '⚙ '
+    cspNonce: ''
+    cspScriptSrcPolicies:
+      -
+        __assoc__:
+          -
+            - policy
+            - "'self'"
+    devModeCpTitlePrefix: '&#x1f6a7;⚙ '
+    devModeTitlePrefix: '&#x1f6a7; '
+    displayAnalysisSidebar: true
+    displayPreviewSidebar: true
+    enableJsonLdEndpoint: false
+    enableMetaContainerEndpoint: false
+    enableSeoFileLinkEndpoint: false
+    environment: live
+    excludeNonCanonicalUrls: false
+    generatorEnabled: false
+    headersEnabled: true
+    includeHomepageInBreadcrumbs: true
+    lowercaseCanonicalUrl: true
+    manuallySetEnvironment: false
+    maxDescriptionLength: 155
+    maxTitleLength: 70
+    metaCacheDuration: 0
+    pluginName: SEOmatic
+    regenerateSitemapsAutomatically: true
+    renderEnabled: true
+    separatorChar: '|'
+    sidebarDisplayPreviewTypes:
+      - google
+      - twitter
+      - facebook
+    siteGroupsSeparate: true
+    siteUrlOverride: ''
+    sitemapsEnabled: true
+    socialMediaPreviewTarget: false
+    submitSitemaps: true
+    truncateDescriptionTags: true
+    truncateTitleTags: true
+servd-asset-storage:
+  edition: standard
+  enabled: true
+  schemaVersion: 3.0.0
+  settings:
+    adjustFeedmeLogs: ''
+    assetsEnvironment: ''
+    assetsEnvironmentOverwrite: ''
+    cacheClearMode: full
+    clearCachesOnSave: always
+    disableDynamic: ''
+    disableTransforms: ''
+    fsMaps:
+      __assoc__:
+        -
+          - images
+          - none
+        -
+          - uploads
+          - none
+    fsMapsEnabled: ''
+    imageAutoConversion: webp
+    injectCors: '1'
+    projectSlug: ''
+    securityKey: ''
+    suppressWarnings: ''
+    useLocalVolumes: false
+sprig:
+  edition: standard
+  enabled: true
+  schemaVersion: 1.0.1
+video-utils:
+  edition: standard
+  enabled: true
+  schemaVersion: 1.0.0
+vite:
+  edition: standard
+  enabled: true
+  schemaVersion: 1.0.0

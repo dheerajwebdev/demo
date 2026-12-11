@@ -1,18 +1,35 @@
+/* Formie form styling.
+   Each rule targets the Formie 4 class (formie-*) and the Formie 3 class (fui-*),
+   so it works with or without Formie's "legacyThemeClasses" compatibility setting. */
+
+.formie-label,
 .fui-label {
   @apply font-bold;
 }
+
+.formie-input[type=text],
+.formie-input[type=email],
+.formie-input[type=tel],
+.formie-textarea,
 .fui-input[type=text],
 .fui-input[type=email],
 textarea.fui-input {
   @apply bg-gray-800 border-none;
 }
+
+.formie-textarea,
 textarea.fui-input {
   @apply h-32;
 }
+
+.formie-button-submit,
 .fui-submit {
-  @apply btn rounded-full inline-flex items-center gap-4 border !text-black !border-black !bg-white leading-7;
+  /* not `@apply btn`: that also pulls in unrelated rules that mention .bg-blue-200 */
+  @apply rounded-full inline-flex items-center gap-4 border !text-black !border-black !bg-white leading-7;
+  cursor: pointer;
   padding: .5rem .75rem 0.5rem 1rem !important;
 }
+.formie-button-submit::after,
 .fui-submit::after {
   display: inline-block;
   content: url('/static/img/icons/chevron-round-black.svg');
@@ -21,6 +38,7 @@ textarea.fui-input {
   margin-left: 8px;
   vertical-align: middle;
 }
+.formie-button-submit:hover::after,
 .fui-submit:hover::after {
   content: url('/static/img/icons/chevron-round-blue.svg');
 }

@@ -1,0 +1,178 @@
+fieldPalette:
+  groups:
+    -
+      fields:
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\SingleLineText
+          label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\MultiLineText
+          label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Name
+          label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Email
+          label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Phone
+          label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Number
+          label: null
+      handle: basic
+      name: 'Basic Fields'
+      uid: d0a34fda-ae0f-487b-949c-e55e6fecaa2c
+    -
+      fields:
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Radio
+          label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Checkboxes
+          label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Dropdown
+          label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Agree
+          label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Quiz
+          label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Survey
+          label: null
+      handle: option
+      name: 'Option Fields'
+      uid: 9f1e641e-74fe-4bc7-b00a-1f406eacc428
+    -
+      fields:
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Date
+          label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Address
+          label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\FileUpload
+          label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Password
+          label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Hidden
+          label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Recipients
+          label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Signature
+          label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Calculations
+          label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Payment
+          label: null
+      handle: advanced
+      name: 'Advanced Fields'
+      uid: eed98d28-626f-49ca-831c-b6270f8beb26
+    -
+      fields:
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Repeater
+          label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Group
+          label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Table
+          label: null
+      handle: dynamic
+      name: 'Dynamic Fields'
+      uid: 728939d2-a7b7-458f-bd53-23052277157c
+    -
+      fields:
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Heading
+          label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Section
+          label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Html
+          label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Content
+          label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Note
+          label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Summary
+          label: null
+      handle: cosmetic
+      name: 'Cosmetic Fields'
+      uid: 848799ed-188a-4531-bbe4-5c17656cf730
+    -
+      fields:
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Entries
+          label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Categories
+          label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Tags
+          label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Users
+          label: null
+      handle: element
+      name: 'Element Fields'
+      uid: 8652c1f9-a9f7-4044-84fd-0bb8dc28ad88
+    -
+      fields:
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\CustomField
+          label: null
+      handle: custom
+      name: 'Custom Fields'
+      uid: a061322a-3a71-4cfa-bd02-0951c34bad59
+  version: 1

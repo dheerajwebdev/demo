@@ -1,0 +1,377 @@
+__assoc__:
+  -
+    - data
+    -
+      __assoc__:
+        0:
+          - dataRetention
+          - forever
+        2:
+          - fileUploadsAction
+          - retain
+        3:
+          - notifications
+          -
+            -
+              __assoc__:
+                0:
+                  - attachFiles
+                  - true
+                1:
+                  - attachPdf
+                  - false
+                4:
+                  - conditions
+                  - '{"sendRule":"send","conditionRule":"all","conditions":[]}'
+                5:
+                  - content
+                  - '[{"type":"paragraph","content":[{"type":"text","text":"A user submission has been made on the \""},{"type":"variableTag","attrs":{"label":"Form Name","value":"{formName}"}},{"type":"text","text":"\" form on "},{"type":"variableTag","attrs":{"label":"Site Name","value":"{siteName}"}},{"type":"text","text":" at "},{"type":"variableTag","attrs":{"label":"Timestamp (yyyy-mm-dd hh:mm:ss)","value":"{timestamp}"}}]},{"type":"paragraph","content":[{"type":"text","text":"Their submission details are:"}]},{"type":"paragraph","content":[{"type":"variableTag","attrs":{"label":"All Form Fields","value":"{allFields}"}}]}]'
+                6:
+                  - enableConditions
+                  - false
+                7:
+                  - enabled
+                  - true
+                10:
+                  - name
+                  - 'Admin Notification'
+                12:
+                  - recipients
+                  - email
+                13:
+                  - replyTo
+                  - '{field.emailAddress}'
+                15:
+                  - subject
+                  - 'A new submission was made on "{formName}"'
+                17:
+                  - to
+                  - '{systemEmail}'
+                18:
+                  - toConditions
+                  - '{"toRecipients":[]}'
+                19:
+                  - handle
+                  - adminNotification
+            -
+              __assoc__:
+                0:
+                  - attachFiles
+                  - true
+                1:
+                  - attachPdf
+                  - false
+                4:
+                  - conditions
+                  - '{"sendRule":"send","conditionRule":"all","conditions":[]}'
+                5:
+                  - content
+                  - '[{"type":"paragraph","content":[{"type":"text","text":"Thanks again for contacting us. Our team will get back to you as soon as we can."}]},{"type":"paragraph","content":[{"type":"text","text":"As a reminder, you submitted the following details at "},{"type":"variableTag","attrs":{"label":"Timestamp (yyyy-mm-dd hh:mm:ss)","value":"{timestamp}"}}]},{"type":"paragraph","content":[{"type":"variableTag","attrs":{"label":"All Form Fields","value":"{allFields}"}}]}]'
+                6:
+                  - enableConditions
+                  - false
+                7:
+                  - enabled
+                  - true
+                10:
+                  - name
+                  - 'User Notification'
+                11:
+                  - pdfTemplateId
+                  - ''
+                12:
+                  - recipients
+                  - email
+                15:
+                  - subject
+                  - 'Thanks for contacting us!'
+                16:
+                  - templateId
+                  - ''
+                17:
+                  - to
+                  - '{field.emailAddress}'
+                18:
+                  - toConditions
+                  - '{"toRecipients":[]}'
+                19:
+                  - handle
+                  - userNotification
+        4:
+          - pages
+          -
+            -
+              __assoc__:
+                1:
+                  - label
+                  - 'Page 1'
+                2:
+                  - settings
+                  -
+                    __assoc__:
+                      0:
+                        - submitButtonLabel
+                        - 'Contact us'
+                      1:
+                        - backButtonLabel
+                        - Back
+                      2:
+                        - showBackButton
+                        - false
+                      3:
+                        - saveButtonLabel
+                        - Save
+                      4:
+                        - showSaveButton
+                        - false
+                      5:
+                        - saveButtonStyle
+                        - link
+                      6:
+                        - buttonsPosition
+                        - left
+                      7:
+                        - submitButtonPlacement
+                        - page-footer
+                      11:
+                        - enableNextButtonConditions
+                        - false
+                      13:
+                        - enablePageConditions
+                        - false
+                      15:
+                        - enableClientEvents
+                        - false
+                3:
+                  - rows
+                  -
+                    -
+                      __assoc__:
+                        -
+                          - fields
+                          -
+                            -
+                              __assoc__:
+                                0:
+                                  - type
+                                  - verbb\formie\fields\Name
+                                5:
+                                  - settings
+                                  -
+                                    __assoc__:
+                                      0: [useMultipleFields, true]
+                                      1: [instructions, [{ __assoc__: [[type, paragraph], [content, [{ __assoc__: [[type, text], [text, 'Please enter your full name.']] }]]] }]]
+                                      2: [enabled, true]
+                                      3: [placeholder, 'Your name']
+                                      8: [labelPosition, verbb\formie\positions\Hidden]
+                                      9: [instructionsPosition, verbb\formie\positions\AboveInput]
+                                      14: [includeInEmailFieldSummaries, true]
+                                      16: [enableContentEncryption, false]
+                                      19: [builderLocked, false]
+                                      22: [label, 'Your Name']
+                                      23: [handle, yourName]
+                                      24: [rows, [{ __assoc__: [[fields, [{ __assoc__: { 0: [type, verbb\formie\fields\subfields\NamePrefix], 5: [settings, { __assoc__: { 0: [optgroups, true], 1: [showPlaceholder, false], 3: [limitOptions, false], 6: [useSearchable, false], 7: [searchableOptionLimit, 100], 9: [enabled, false], 20: [inputAttributes, [{ __assoc__: [[label, autocomplete], [value, honorific-prefix]] }]], 21: [includeInEmailFieldSummaries, true], 22: [emailFieldSummaryValue, label], 23: [enableContentEncryption, false], 26: [builderLocked, false], 27: [options, [{ __assoc__: [[label, 'Select an option'], [value, '']] }, { __assoc__: [[label, Mr.], [value, mr]] }, { __assoc__: [[label, Mrs.], [value, mrs]] }, { __assoc__: [[label, Ms.], [value, ms]] }, { __assoc__: [[label, Miss.], [value, miss]] }, { __assoc__: [[label, Mx.], [value, mx]] }, { __assoc__: [[label, Dr.], [value, dr]] }, { __assoc__: [[label, Prof.], [value, prof]] }]], 28: [optionsMode, static], 30: [multi, false], 32: [label, Prefix], 33: [handle, prefix] } }], 6: [instanceSettings, { __assoc__: [[required, false], [enableConditions, false]] }] } }, { __assoc__: { 0: [type, verbb\formie\fields\subfields\NameFirst], 5: [settings, { __assoc__: { 1: [limit, false], 3: [minType, characters], 5: [maxType, characters], 6: [uniqueValue, false], 8: [enabled, true], 9: [placeholder, 'e.g. Peter'], 19: [inputAttributes, [{ __assoc__: [[label, autocomplete], [value, given-name]] }]], 20: [includeInEmailFieldSummaries, true], 22: [enableContentEncryption, false], 25: [builderLocked, false], 26: [label, 'First Name'], 27: [handle, firstName] } }], 6: [instanceSettings, { __assoc__: [[required, true], [enableConditions, false]] }] } }, { __assoc__: { 0: [type, verbb\formie\fields\subfields\NameMiddle], 5: [settings, { __assoc__: { 1: [limit, false], 3: [minType, characters], 5: [maxType, characters], 6: [uniqueValue, false], 8: [enabled, false], 19: [inputAttributes, [{ __assoc__: [[label, autocomplete], [value, additional-name]] }]], 20: [includeInEmailFieldSummaries, true], 22: [enableContentEncryption, false], 25: [builderLocked, false], 26: [label, 'Middle Name'], 27: [handle, middleName] } }], 6: [instanceSettings, { __assoc__: [[required, false], [enableConditions, false]] }] } }, { __assoc__: { 0: [type, verbb\formie\fields\subfields\NameLast], 5: [settings, { __assoc__: { 1: [limit, false], 3: [minType, characters], 5: [maxType, characters], 6: [uniqueValue, false], 8: [enabled, true], 9: [placeholder, 'e.g. Sherman'], 19: [inputAttributes, [{ __assoc__: [[label, autocomplete], [value, family-name]] }]], 20: [includeInEmailFieldSummaries, true], 22: [enableContentEncryption, false], 25: [builderLocked, false], 26: [label, 'Last Name'], 27: [handle, lastName] } }], 6: [instanceSettings, { __assoc__: [[required, true], [enableConditions, false]] }] } }]]] }]]
+                                6:
+                                  - instanceSettings
+                                  -
+                                    __assoc__:
+                                      - [required, false]
+                                      - [enableConditions, false]
+                                      - [conditions, { __assoc__: [[showRule, show], [conditionRule, all]] }]
+                    -
+                      __assoc__:
+                        -
+                          - fields
+                          -
+                            -
+                              __assoc__:
+                                0:
+                                  - type
+                                  - verbb\formie\fields\Email
+                                5:
+                                  - settings
+                                  -
+                                    __assoc__:
+                                      0: [validateDomain, false]
+                                      2: [blockFreeDomains, false]
+                                      3: [uniqueUserEmail, false]
+                                      4: [uniqueValue, false]
+                                      5: [instructions, [{ __assoc__: [[type, paragraph], [content, [{ __assoc__: [[type, text], [text, 'Please enter your email so we can get in touch.']] }]]] }]]
+                                      6: [enabled, true]
+                                      7: [placeholder, 'e.g. psherman@wallaby.com']
+                                      18: [includeInEmailFieldSummaries, true]
+                                      20: [enableContentEncryption, false]
+                                      23: [builderLocked, false]
+                                      24: [label, 'Email Address']
+                                      25: [handle, emailAddress]
+                                6:
+                                  - instanceSettings
+                                  -
+                                    __assoc__:
+                                      - [required, true]
+                                      - [enableConditions, false]
+                    -
+                      __assoc__:
+                        -
+                          - fields
+                          -
+                            -
+                              __assoc__:
+                                0:
+                                  - type
+                                  - verbb\formie\fields\MultiLineText
+                                5:
+                                  - settings
+                                  -
+                                    __assoc__:
+                                      0: [useRichText, false]
+                                      1: [richTextButtons, [bold, italic]]
+                                      2: [plainTextPaste, false]
+                                      4: [limit, false]
+                                      6: [minType, characters]
+                                      8: [maxType, characters]
+                                      9: [uniqueValue, false]
+                                      10: [instructions, [{ __assoc__: [[type, paragraph], [content, [{ __assoc__: [[type, text], [text, 'Please enter your comments.']] }]]] }]]
+                                      11: [enabled, true]
+                                      12: [placeholder, 'e.g. The reason for my enquiry is...']
+                                      23: [includeInEmailFieldSummaries, true]
+                                      25: [enableContentEncryption, false]
+                                      28: [builderLocked, false]
+                                      29: [label, Message]
+                                      30: [handle, message]
+                                6:
+                                  - instanceSettings
+                                  -
+                                    __assoc__:
+                                      - [required, true]
+                                      - [enableConditions, false]
+                                      - [conditions, { __assoc__: [[showRule, show], [conditionRule, all]] }]
+        5:
+          - settings
+          -
+            __assoc__:
+              0:
+                - collectIp
+                - false
+              1:
+                - collectUser
+                - false
+              5:
+                - defaultInstructionsPosition
+                - verbb\formie\positions\AboveInput
+              6:
+                - defaultLabelPosition
+                - verbb\formie\positions\AboveInput
+              7:
+                - disableCaptchas
+                - false
+              8:
+                - displayCurrentPageTitle
+                - false
+              9:
+                - displayFormTitle
+                - false
+              10:
+                - displayPageProgress
+                - false
+              11:
+                - displayPageTabs
+                - false
+              12:
+                - errorMessage
+                -
+                  -
+                    __assoc__:
+                      -
+                        - content
+                        -
+                          -
+                            __assoc__:
+                              -
+                                - text
+                                - 'Couldn’t save submission due to errors.'
+                              -
+                                - type
+                                - text
+                      -
+                        - type
+                        - paragraph
+              13:
+                - errorMessagePosition
+                - top-form
+              15:
+                - limitSubmissions
+                - ''
+              22:
+                - loadingIndicator
+                - spinner
+              25:
+                - progressPosition
+                - end
+              26:
+                - progressValuePosition
+                - inside-center
+              28:
+                - requireUser
+                - false
+              30:
+                - scheduleForm
+                - false
+              35:
+                - scrollToTop
+                - true
+              36:
+                - submissionTitleFormat
+                - '{timestamp}'
+              37:
+                - submitMethod
+                - ajax
+              38:
+                - validationOnFocus
+                - true
+              39:
+                - validationOnSubmit
+                - true
+              41:
+                - hideFormAfterSubmit
+                - false
+              42:
+                - successMessage
+                -
+                  -
+                    __assoc__:
+                      -
+                        - content
+                        -
+                          -
+                            __assoc__:
+                              -
+                                - text
+                                - 'Thank you for contacting us! Our team will get in touch shortly to follow up on your message.'
+                              -
+                                - type
+                                - text
+                      -
+                        - type
+                        - paragraph
+              44:
+                - successMessagePosition
+                - top-form
+              45:
+                - completionBehavior
+                - message
+              46:
+                - completionRedirectSource
+                - url
+        6:
+          - userDeletedAction
+          - retain
+  -
+    - defaultStatus
+    - 8bf19d89-4d45-4b34-90f9-c76906e83907 # New
+  -
+    - handle
+    - contactForm
+  -
+    - name
+    - 'Contact Form'

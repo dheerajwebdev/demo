@@ -1,4 +1,4 @@
-dateModified: 1796214526
+dateModified: 1796985385
 elementSources:
   craft\elements\Entry:
     -
@@ -188,11 +188,13 @@ meta:
     00f81757-77f4-4683-ac92-0cb6223b8467: Team # Team
     1b9cb464-ca74-486a-89c8-d041559e6a62: 'Small Print' # Small Print
     1c6b1634-363d-4810-92dc-f1352b0f78c5: Default # Default
+    1e40efe5-8190-4873-815e-19415582ff1c: Active # Active
     2bf69e53-3f94-4689-900a-6a7c12b0b38b: 'Text + Image' # Text + Image
     3eb14607-1124-49e8-b48d-72e0e0335334: Funds # Funds
     3f9ae8af-2238-4374-85a8-63a6df283d42: 'Highlighted Copy' # Highlighted Copy
     3fecd575-c059-4136-aa0e-062258f74179: Sectors # Sectors
     4a6ccf0d-3c6f-4845-8311-f049b4c1a304: SEO # SEO
+    4b0c5058-de2a-4036-9a00-bed1f5774a14: Archived # Archived
     4d08b07e-5a19-4645-bdcc-5e65ae4f97c1: Teams # Teams
     4d273976-278c-4064-9e24-ef8dd98e62ae: Default # Default
     4f730229-a801-4d1d-9868-4169e2da650e: Body # Body
@@ -255,7 +257,6 @@ meta:
     a9a47688-3d84-4f8a-a6e1-59ceef15393f: People # People
     a9b3e5dc-9e7e-480b-a113-3249fa01bddd: 'News Grid' # News Grid
     a53e504a-eefb-4fd7-ab18-74d4edbb639b: 'LinkedIn Profile' # LinkedIn Profile
-    a390a330-ef76-4270-a373-6902dfd3e342: 'Contact Form' # Contact Form
     a3154d1d-41d0-49f1-b302-14191b00c71a: Uploads # Uploads
     a8289625-1dff-47fa-a99a-c236e2106e8d: Portfolio # Portfolio
     ad199a5b-1a4b-4b3d-b218-542fafd7a103: Links # Links
@@ -276,6 +277,7 @@ meta:
     c743030b-977e-4f62-bd46-107f311131a2: 'Portfolio Logos' # Portfolio Logos
     c5253114-01ce-4026-a1b8-93d94021a482: Sectors # Sectors
     cc46ab8b-be79-479a-a69d-4c6eb5432ae9: 'Sectors & Themes' # Sectors & Themes
+    cd9e5c41-aa0d-46e0-b206-6d0eb02b718c: Default # Default
     ce32a7d2-9bc8-4e9c-91d1-2a77a9af66d6: Homepage # Homepage
     cf3a0297-e699-40d4-acc4-c85e6e5c6dd4: $CRAFT_SYSTEM_NAME # $CRAFT_SYSTEM_NAME
     cfddf556-8aa4-4367-82a7-486c44e8d462: Contact # Contact
@@ -295,369 +297,9 @@ meta:
     f98c72b8-c1fd-47d1-b532-93b73afdfef1: Heading # Heading
     f904b728-951f-4cbd-bb1a-984f00b2d9ea: Longform # Longform
     f7961df6-d96e-4b26-bb02-f65641c036e1: 'Additional Logos' # Additional Logos
+    fb0f98b6-7c16-40c6-a447-6fcc041a47bc: Draft # Draft
     fdf3a110-c29e-48e8-91cc-736a4d274fc4: 'Body Simple Link' # Body Simple Link
     fe76d340-6952-4b06-a4e6-50b6bd351768: Values # Values
-plugins:
-  ckeditor:
-    edition: standard
-    enabled: true
-    schemaVersion: 5.6.0.0
-  cookies:
-    edition: standard
-    enabled: false
-    schemaVersion: 1.0.0
-  dashboard-begone:
-    edition: standard
-    enabled: true
-    schemaVersion: 1.0.0
-  formie:
-    edition: standard
-    enabled: true
-    licenseKey: H8YG69322HFMPBQH71TRZULM
-    schemaVersion: 3.4.14
-    settings:
-      ajaxTimeout: 10
-      alertEmails: null
-      allowPublicVolumes: true
-      captchas:
-        __assoc__:
-          -
-            - recaptcha
-            -
-              __assoc__:
-                -
-                  - type
-                  - verbb\formie\integrations\captchas\Recaptcha
-                -
-                  - enabled
-                  - '1'
-                -
-                  - saveSpam
-                  - true
-                -
-                  - settings
-                  -
-                    __assoc__:
-                      -
-                        - handle
-                        - recaptcha
-                      -
-                        - secretKey
-                        - $RECAPTCHA_SECRET_KEY
-                      -
-                        - siteKey
-                        - $RECAPTCHA_SITE_KEY
-                      -
-                        - type
-                        - v3
-                      -
-                        - size
-                        - normal
-                      -
-                        - theme
-                        - light
-                      -
-                        - badge
-                        - bottomright
-                      -
-                        - language
-                        - en
-                      -
-                        - minScore
-                        - 0.5
-                      -
-                        - scriptLoadingMethod
-                        - asyncDefer
-          -
-            - hcaptcha
-            -
-              __assoc__:
-                -
-                  - type
-                  - verbb\formie\integrations\captchas\Hcaptcha
-                -
-                  - enabled
-                  - '0'
-                -
-                  - saveSpam
-                  - true
-                -
-                  - settings
-                  -
-                    __assoc__:
-                      -
-                        - handle
-                        - hcaptcha
-                      -
-                        - size
-                        - normal
-                      -
-                        - theme
-                        - light
-                      -
-                        - language
-                        - en
-                      -
-                        - minScore
-                        - 0.5
-                      -
-                        - scriptLoadingMethod
-                        - asyncDefer
-          -
-            - friendlyCaptcha
-            -
-              __assoc__:
-                -
-                  - type
-                  - verbb\formie\integrations\captchas\FriendlyCaptcha
-                -
-                  - enabled
-                  - '0'
-                -
-                  - saveSpam
-                  - true
-                -
-                  - settings
-                  -
-                    __assoc__:
-                      -
-                        - handle
-                        - friendlyCaptcha
-                      -
-                        - language
-                        - en
-          -
-            - turnstile
-            -
-              __assoc__:
-                -
-                  - type
-                  - verbb\formie\integrations\captchas\Turnstile
-                -
-                  - enabled
-                  - '0'
-                -
-                  - saveSpam
-                  - true
-                -
-                  - settings
-                  -
-                    __assoc__:
-                      -
-                        - handle
-                        - turnstile
-                      -
-                        - scriptLoadingMethod
-                        - asyncDefer
-          -
-            - duplicate
-            -
-              __assoc__:
-                -
-                  - type
-                  - verbb\formie\integrations\captchas\Duplicate
-                -
-                  - enabled
-                  - '0'
-                -
-                  - saveSpam
-                  - true
-                -
-                  - settings
-                  -
-                    __assoc__:
-                      -
-                        - handle
-                        - duplicate
-          -
-            - honeypot
-            -
-              __assoc__:
-                -
-                  - type
-                  - verbb\formie\integrations\captchas\Honeypot
-                -
-                  - enabled
-                  - '1'
-                -
-                  - saveSpam
-                  - false
-                -
-                  - settings
-                  -
-                    __assoc__:
-                      -
-                        - handle
-                        - honeypot
-          -
-            - javascript
-            -
-              __assoc__:
-                -
-                  - type
-                  - verbb\formie\integrations\captchas\Javascript
-                -
-                  - enabled
-                  - '0'
-                -
-                  - saveSpam
-                  - true
-                -
-                  - settings
-                  -
-                    __assoc__:
-                      -
-                        - handle
-                        - javascript
-      defaultDateDisplayType: calendar
-      defaultDateTime: null
-      defaultDateValueOption: ''
-      defaultEmailTemplate: ''
-      defaultExportFolder: '@storage/formie-export'
-      defaultFileUploadVolume: ''
-      defaultFormTemplate: ''
-      defaultInstructionsPosition: verbb\formie\positions\AboveInput
-      defaultLabelPosition: verbb\formie\positions\AboveInput
-      defaultPage: forms
-      emptyValuePlaceholder: 'No response.'
-      enableBackSubmission: true
-      enableCsrfValidationForGuests: true
-      enableLargeFieldStorage: false
-      enableUnloadWarning: true
-      filterIntegrationMapping: true
-      includeDraftElementUsage: false
-      includeRevisionElementUsage: false
-      maxIncompleteSubmissionAge: 30
-      maxSentNotificationsAge: 30
-      outputConsoleMessages: true
-      pdfPaperOrientation: portrait
-      pdfPaperSize: letter
-      pluginName: Formie
-      queuePriority: null
-      saveSpam: true
-      sendEmailAlerts: false
-      sentNotifications: true
-      setOnlyCurrentPagePayload: false
-      spamBehaviour: showSuccess
-      spamBehaviourMessage: ''
-      spamEmailNotifications: false
-      spamKeywords: ''
-      spamLimit: 500
-      submissionSidebarFormOrder: dateCreatedDesc
-      submissionsBehaviour: all
-      useCssLayers: false
-      useQueueForIntegrations: true
-      useQueueForNotifications: false
-      validateCustomTemplates: true
-  hyper:
-    edition: standard
-    enabled: true
-    licenseKey: 740XFORN3YZDXJKXXGCCBZT7
-    schemaVersion: 1.0.0
-  navigation:
-    edition: standard
-    enabled: true
-    licenseKey: RZ039AH4JOXIU0A6P43520VR
-    schemaVersion: 4.0.10
-  neo:
-    edition: standard
-    enabled: true
-    licenseKey: Q8V9P0SOYENT2Y90BBNWBBHG
-    schemaVersion: 5.1.0.1
-  retour:
-    edition: standard
-    enabled: true
-    licenseKey: KGXLU5M5XSLNOCK3D6TX914R
-    schemaVersion: 3.0.12
-  seomatic:
-    edition: standard
-    enabled: true
-    licenseKey: H4BF0U080I2Z4LV93GRLW107
-    schemaVersion: 3.0.13
-    settings:
-      addHrefLang: true
-      addPaginatedHreflang: true
-      addXDefaultHrefLang: true
-      alwaysIncludeCanonicalUrls: false
-      cpTitlePrefix: '⚙ '
-      cspNonce: ''
-      cspScriptSrcPolicies:
-        -
-          __assoc__:
-            -
-              - policy
-              - "'self'"
-      devModeCpTitlePrefix: '&#x1f6a7;⚙ '
-      devModeTitlePrefix: '&#x1f6a7; '
-      displayAnalysisSidebar: true
-      displayPreviewSidebar: true
-      enableJsonLdEndpoint: false
-      enableMetaContainerEndpoint: false
-      enableSeoFileLinkEndpoint: false
-      environment: live
-      excludeNonCanonicalUrls: false
-      generatorEnabled: false
-      headersEnabled: true
-      includeHomepageInBreadcrumbs: true
-      lowercaseCanonicalUrl: true
-      manuallySetEnvironment: false
-      maxDescriptionLength: 155
-      maxTitleLength: 70
-      metaCacheDuration: 0
-      pluginName: SEOmatic
-      regenerateSitemapsAutomatically: true
-      renderEnabled: true
-      separatorChar: '|'
-      sidebarDisplayPreviewTypes:
-        - google
-        - twitter
-        - facebook
-      siteGroupsSeparate: true
-      siteUrlOverride: ''
-      sitemapsEnabled: true
-      socialMediaPreviewTarget: false
-      submitSitemaps: true
-      truncateDescriptionTags: true
-      truncateTitleTags: true
-  servd-asset-storage:
-    edition: standard
-    enabled: true
-    schemaVersion: 3.0.0
-    settings:
-      adjustFeedmeLogs: ''
-      assetsEnvironment: ''
-      assetsEnvironmentOverwrite: ''
-      cacheClearMode: full
-      clearCachesOnSave: always
-      disableDynamic: ''
-      disableTransforms: ''
-      fsMaps:
-        __assoc__:
-          -
-            - images
-            - none
-          -
-            - uploads
-            - none
-      fsMapsEnabled: ''
-      imageAutoConversion: webp
-      injectCors: '1'
-      projectSlug: ''
-      securityKey: ''
-      suppressWarnings: ''
-      useLocalVolumes: false
-  sprig:
-    edition: standard
-    enabled: true
-    schemaVersion: 1.0.1
-  video-utils:
-    edition: standard
-    enabled: true
-    schemaVersion: 1.0.0
-  vite:
-    edition: standard
-    enabled: true
-    schemaVersion: 1.0.0
 system:
   edition: pro
   live: true

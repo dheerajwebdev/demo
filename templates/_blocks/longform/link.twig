@@ -1,5 +1,5 @@
 {# Optional #}
-{% set linkField = block.linkField ?? null %} {# Hyper #}
+{% set linkField = block.linkField ?? null %} {# Hyper 3: the collection has url/text/target, no newWindow #}
 
 <div>
   {% if linkField and linkField.url|length %}
@@ -7,7 +7,7 @@
       href: linkField.url,
       label: linkField.text,
       arrow: 'right',
-      newWindow: linkField.newWindow
+      newWindow: (linkField.target ?? null) == '_blank'
     } %}
   {% endif %}
 </div>
